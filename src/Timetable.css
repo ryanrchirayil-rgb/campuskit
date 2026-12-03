@@ -1,0 +1,339 @@
+
+.timetable-page {
+  animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timetable-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.timetable-heading h1 {
+  color: #30314f;
+  font-size: 29px;
+  margin: 10px 0;
+}
+
+.timetable-heading p:last-child {
+  color: #999aab;
+  font-size: 14px;
+}
+
+.timetable-icon {
+  background: #f0edff;
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 35px;
+}
+
+.timetable-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.timetable-form h2,
+.timetable-list h2,
+.semester-settings h2 {
+  color: #30314f;
+  font-size: 18px;
+}
+
+.timetable-form > p,
+.timetable-list .panel-heading p,
+.semester-settings > p {
+  color: #999aab;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.timetable-form form,
+.semester-settings form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.timetable-form label,
+.semester-settings label {
+  color: #55566e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timetable-form input,
+.timetable-form select,
+.semester-settings input,
+.semester-settings select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e5e5ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #40415d;
+  font-family: inherit;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.timetable-form input:focus,
+.timetable-form select:focus,
+.semester-settings input:focus,
+.semester-settings select:focus {
+  outline: 2px solid #d9d1ff;
+  border-color: #8069ef;
+}
+
+.time-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.time-inputs > div {
+  min-width: 0;
+}
+
+.timetable-form .primary-button,
+.semester-settings .primary-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.calendar-badge {
+  background: #f0edff;
+  color: #7059e8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.empty-schedule {
+  text-align: center;
+  padding: 65px 15px;
+}
+
+.empty-schedule span {
+  font-size: 40px;
+}
+
+.empty-schedule h3 {
+  color: #454660;
+  font-size: 16px;
+}
+
+.empty-schedule p {
+  color: #999aab;
+  font-size: 13px;
+}
+
+.day-group {
+  margin-top: 25px;
+}
+
+.day-group h3 {
+  color: #7662e8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.class-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 10px;
+  background: #fafaff;
+  border-radius: 10px;
+  margin-bottom: 9px;
+}
+
+.class-time {
+  color: #7059e8;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 55px;
+}
+
+.class-time span {
+  display: block;
+  color: #999aab;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.class-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.class-details strong,
+.class-details small {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.class-details strong {
+  color: #40415d;
+}
+
+.class-details small {
+  color: #999aab;
+  margin-top: 5px;
+}
+
+.delete-class {
+  flex-shrink: 0;
+  background: #fff0f0;
+  border: none;
+  color: #df6262;
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.delete-class:hover {
+  background: #ffe0e0;
+}
+
+.semester-settings {
+  margin-bottom: 24px;
+}
+
+.semester-settings h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 850px) {
+  .timetable-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .timetable-heading h1 {
+    font-size: 24px;
+  }
+
+  .time-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Academic Calendar Upload */
+
+.academic-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 28px 18px;
+  margin-top: 20px;
+  border: 2px dashed #d9d1ff;
+  border-radius: 12px;
+  background: #faf9ff;
+}
+
+.academic-upload-icon {
+  font-size: 36px;
+}
+
+.academic-upload-area strong {
+  color: #40415d;
+  font-size: 14px;
+}
+
+.academic-upload-area small,
+.selected-file {
+  color: #999aab;
+  font-size: 12px;
+}
+
+.academic-upload-area input {
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.academic-upload .primary-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.academic-upload .primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.academic-progress {
+  margin-top: 18px;
+}
+
+.academic-progress-track {
+  height: 8px;
+  background: #eeeafc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.academic-progress-fill {
+  height: 100%;
+  background: #8069ef;
+  transition: width 0.2s ease;
+}
+
+.academic-progress small {
+  display: block;
+  margin-top: 8px;
+  color: #999aab;
+}
+
+.academic-extracted {
+  margin-top: 22px;
+}
+
+.academic-extracted h3 {
+  color: #40415d;
+  font-size: 15px;
+}
+
+.academic-extracted p {
+  color: #999aab;
+  font-size: 12px;
+}
+
+.academic-extracted textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e5e5ef;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.academic-error {
+  color: #df6262;
+  font-size: 13px;
+  margin-top: 12px;
+}
