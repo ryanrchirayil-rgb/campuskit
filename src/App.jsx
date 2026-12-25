@@ -23,6 +23,7 @@ import {
 } from "./auth";
 import { loadCloudData, saveCloudData } from "./cloudStorage";
 import { supabase } from "./supabase";
+import PublicSite from "./PublicSite";
 
 const days = [
   "Monday", "Tuesday", "Wednesday",
@@ -1389,7 +1390,17 @@ function PasswordRecoveryScreen({ onComplete }) {
   );
 }
 
-function App() {
+function CampusKitApp() {
+  useEffect(() => {
+    document.title = "CampusKit Student Dashboard";
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.name = "robots";
+      document.head.appendChild(robots);
+    }
+    robots.content = "noindex, nofollow";
+  }, []);
   const [session, setSession] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [authError, setAuthError] = useState("");
@@ -1661,6 +1672,12 @@ function App() {
       syncError={syncError}
     />
   );
+}
+
+function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isApplicationPath = path === "/app" || path === "/app/";
+  return isApplicationPath ? <CampusKitApp /> : <PublicSite />;
 }
 
 export default App;

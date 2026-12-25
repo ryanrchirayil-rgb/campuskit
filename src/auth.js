@@ -5,6 +5,9 @@ export async function signUp(email, password) {
   return await supabase.auth.signUp({
     email,
     password,
+    options: {
+      emailRedirectTo: `${window.location.origin}/app`,
+    },
   });
 }
 
@@ -25,7 +28,7 @@ export async function getCurrentSession() {
 
 export async function resetPassword(email) {
   return await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin,
+    redirectTo: `${window.location.origin}/app`,
   });
 }
 
